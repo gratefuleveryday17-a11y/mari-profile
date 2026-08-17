@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="description" content="Mari Soriano. Creator and brand partner based in Makati. 99,000 combined following across TikTok, Instagram and Facebook.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mari Soriano</title>
+<style>
+:root{
+  --paper:#FBF9F6;
+  --ink:#191714;
+  --ash:#8C8477;
+  --gilt:#A8813F;
+  --blush:#C6A296;
+  --rule:#E5DFD5;
+
+  --display:"Didot","Bodoni 72","Bodoni MT","Playfair Display",Georgia,"Times New Roman",serif;
+  --util:"Helvetica Neue",Helvetica,Inter,"Segoe UI",Arial,sans-serif;
+
+  --gut:clamp(20px,4vw,64px);
+  --spine:clamp(28px,5vw,60px);
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--util);
+  font-size:16px;
+  line-height:1.6;
+  overflow-x:hidden;
+  padding-left:var(--spine);
+}
+
+img{display:block;max-width:100%}
+a{color:inherit}
+
+/* ---------- spine ---------- */
+.spine{
+  position:fixed;
+  top:0; left:0; bottom:0;
+  width:var(--spine);
+  border-right:1px solid var(--rule);
+  background:var(--paper);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  z-index:50;
+}
+.spine span{
+  writing-mode:vertical-rl;
+  transform:rotate(180deg);
+  font-size:10px;
+  letter-spacing:.42em;
+  text-transform:uppercase;
+  color:var(--ash);
+  white-space:nowrap;
+}
+.spine span b{color:var(--gilt);font-weight:400}
+
+/* ---------- shared ---------- */
+.wrap{padding-inline:var(--gut)}
+section{padding-block:clamp(56px,9vw,132px)}
+
+.eyebrow{
+  font-size:10px;
+  letter-spacing:.4em;
+  text-transform:uppercase;
+  color:var(--ash);
+  display:flex;
+  align-items:center;
+  gap:16px;
+  margin-bottom:clamp(24px,4vw,48px);
+}
+.eyebrow::after{
+  content:"";
+  flex:1;
+  height:1px;
+  background:var(--rule);
+}
+
+h2{
+  font-family:var(--display);
+  font-weight:400;
+  font-size:clamp(30px,4.4vw,58px);
+  line-height:1.06;
+  letter-spacing:-.015em;
+}
+
+.lede{
+  font-family:var(--display);
+  font-size:clamp(19px,2.1vw,27px);
+  line-height:1.45;
+  max-width:22ch;
+}
+
+.note{
+  font-size:14px;
+  line-height:1.65;
+  color:var(--ash);
+  max-width:52ch;
+}
+
+/* ---------- masthead ---------- */
+.masthead{
+  padding-top:clamp(40px,7vw,84px);
+  padding-bottom:clamp(20px,3vw,36px);
+}
+.masthead .kicker{
+  font-size:10px;
+  letter-spacing:.4em;
+  text-transform:uppercase;
+  color:var(--ash);
+  display:flex;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:12px;
+  padding-bottom:18px;
+  border-bottom:1px solid var(--rule);
+  margin-bottom:clamp(24px,4vw,44px);
+}
+
+.name{
+  font-family:var(--display);
+  font-weight:400;
+  text-transform:uppercase;
+  font-size:clamp(19px,5.9vw,86px);
+  line-height:1;
+  display:block;
+}
+.name em{
+  display:flex;
+  justify-content:space-between;
+  font-style:normal;
+}
+.name em i{font-style:normal;display:block}
+.name em i.sp{width:.4em;flex:0 0 auto}
+
+.strap{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-end;
+  flex-wrap:wrap;
+  gap:20px;
+  margin-top:clamp(22px,3vw,40px);
+  padding-top:18px;
+  border-top:1px solid var(--rule);
+}
+.strap p{
+  font-size:12px;
+  letter-spacing:.22em;
+  text-transform:uppercase;
+  color:var(--ash);
+}
+.strap p b{color:var(--ink);font-weight:400}
+
+/* ---------- hero image ---------- */
+.hero{
+  display:grid;
+  grid-template-columns:1.15fr .85fr;
+  gap:clamp(20px,3vw,48px);
+  align-items:start;
+  padding-bottom:clamp(56px,9vw,120px);
+}
+.hero figure{position:relative;overflow:hidden}
+.hero img{
+  width:auto;
+  height:auto;
+  max-width:100%;
+  filter:saturate(.94);
+}
+.hero .caption{
+  font-size:10px;
+  letter-spacing:.32em;
+  text-transform:uppercase;
+  color:var(--ash);
+  margin-top:12px;
+}
+.hero aside{padding-top:clamp(10px,3vw,44px)}
+.hero aside .lede{margin-bottom:26px}
+.hero aside .note{max-width:38ch}
+
+.glance{
+  margin-top:clamp(28px,4vw,44px);
+  border-top:1px solid var(--rule);
+}
+.glance div{
+  display:flex;
+  justify-content:space-between;
+  gap:20px;
+  padding:13px 0;
+  border-bottom:1px solid var(--rule);
+  font-size:11px;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+}
+.glance div span:first-child{color:var(--ash)}
+.glance div span:last-child{text-align:right}
+
+/* ---------- reach ---------- */
+.reach{border-top:1px solid var(--rule)}
+.figs{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  border-top:1px solid var(--rule);
+}
+.fig{
+  padding:clamp(22px,3vw,40px) 0;
+  border-right:1px solid var(--rule);
+  padding-right:20px;
+}
+.fig:last-child{border-right:0}
+.fig .n{
+  font-family:var(--display);
+  font-size:clamp(38px,6.4vw,84px);
+  line-height:.9;
+  letter-spacing:-.02em;
+  display:block;
+}
+.fig .l{
+  font-size:10px;
+  letter-spacing:.3em;
+  text-transform:uppercase;
+  color:var(--ash);
+  margin-top:14px;
+  display:block;
+}
+.fig.sum .n{color:var(--gilt)}
+
+.pending{
+  margin-top:clamp(28px,4vw,52px);
+  padding:22px 24px;
+  border:1px dashed var(--blush);
+  display:grid;
+  gap:8px;
+}
+.pending h3{
+  font-size:10px;
+  letter-spacing:.34em;
+  text-transform:uppercase;
+  font-weight:400;
+  color:var(--blush);
+}
+.pending ul{list-style:none;display:grid;gap:5px}
+.pending li{
+  font-size:13.5px;
+  color:var(--ash);
+  padding-left:16px;
+  position:relative;
+}
+.pending li::before{
+  content:"—";
+  position:absolute;
+  left:0;
+  color:var(--rule);
+}
+
+/* ---------- partners ---------- */
+.partners{border-top:1px solid var(--rule)}
+.plist{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(180px,1fr));
+  border-top:1px solid var(--rule);
+  border-left:1px solid var(--rule);
+}
+.plist div{
+  border-right:1px solid var(--rule);
+  border-bottom:1px solid var(--rule);
+  min-height:104px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+  font-family:var(--display);
+  font-size:20px;
+  letter-spacing:.04em;
+  text-align:center;
+}
+.plist div.empty{
+  color:var(--rule);
+  font-family:var(--util);
+  font-size:10px;
+  letter-spacing:.3em;
+  text-transform:uppercase;
+}
+
+/* ---------- work ---------- */
+.work{border-top:1px solid var(--rule)}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(12,1fr);
+  gap:clamp(16px,2.4vw,40px);
+  margin-top:clamp(20px,3vw,44px);
+  align-items:start;
+}
+.item{display:flex;flex-direction:column}
+.item img{width:auto;height:auto;max-width:100%;filter:saturate(.94)}
+.item .meta{padding-top:14px;border-top:1px solid var(--rule);margin-top:14px}
+.item .brand{
+  font-size:10px;
+  letter-spacing:.32em;
+  text-transform:uppercase;
+  color:var(--gilt);
+  display:block;
+  margin-bottom:8px;
+}
+.item .desc{
+  font-family:var(--display);
+  font-size:clamp(16px,1.5vw,20px);
+  line-height:1.35;
+}
+.item .stat{
+  font-size:12px;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  color:var(--ash);
+  margin-top:10px;
+}
+
+.w6{grid-column:span 6}
+.w4{grid-column:span 4}
+
+.slot{
+  background:
+    repeating-linear-gradient(-45deg,transparent 0 10px,rgba(198,162,150,.13) 10px 11px);
+  border:1px dashed var(--blush);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:24px;
+  font-size:10px;
+  letter-spacing:.3em;
+  text-transform:uppercase;
+  color:var(--blush);
+  line-height:2.2;
+}
+.w6 .slot{aspect-ratio:1/1}
+.w4 .slot{aspect-ratio:3/4}
+
+/* ---------- verticals ---------- */
+.verticals{border-top:1px solid var(--rule)}
+.vlist{
+  display:grid;
+  gap:0;
+  margin-top:clamp(16px,2.4vw,36px);
+  border-top:1px solid var(--rule);
+}
+.v{
+  display:grid;
+  grid-template-columns:minmax(180px,26%) 1fr;
+  gap:clamp(16px,3vw,48px);
+  padding:clamp(22px,3vw,38px) 0;
+  border-bottom:1px solid var(--rule);
+  align-items:baseline;
+}
+.v h3{
+  font-family:var(--display);
+  font-weight:400;
+  font-size:clamp(21px,2.4vw,32px);
+  line-height:1.15;
+}
+.v p{font-size:15px;color:var(--ash);max-width:56ch}
+
+/* ---------- contact ---------- */
+.contact{
+  border-top:1px solid var(--rule);
+  padding-bottom:clamp(64px,10vw,140px);
+}
+.contact .lede{max-width:26ch;margin-bottom:clamp(28px,4vw,48px)}
+.cta{
+  display:inline-block;
+  font-size:11px;
+  letter-spacing:.34em;
+  text-transform:uppercase;
+  text-decoration:none;
+  border:1px solid var(--ink);
+  padding:18px 40px;
+  transition:background .25s ease,color .25s ease;
+}
+.cta:hover,.cta:focus-visible{background:var(--ink);color:var(--paper)}
+
+.handles{
+  display:flex;
+  flex-wrap:wrap;
+  gap:clamp(20px,4vw,56px);
+  margin-top:clamp(36px,5vw,64px);
+  padding-top:24px;
+  border-top:1px solid var(--rule);
+}
+.handles div .l{
+  font-size:10px;
+  letter-spacing:.3em;
+  text-transform:uppercase;
+  color:var(--ash);
+  display:block;
+  margin-bottom:8px;
+}
+.handles div .h{font-family:var(--display);font-size:19px}
+
+.colophon{
+  font-size:10px;
+  letter-spacing:.3em;
+  text-transform:uppercase;
+  color:var(--rule);
+  padding-block:26px;
+  border-top:1px solid var(--rule);
+}
+
+:focus-visible{outline:2px solid var(--gilt);outline-offset:3px}
+
+/* ---------- responsive ---------- */
+@media(max-width:900px){
+  .hero{grid-template-columns:1fr}
+  .hero aside{padding-top:8px}
+  .figs{grid-template-columns:repeat(2,1fr)}
+  .fig:nth-child(2){border-right:0}
+  .fig:nth-child(3),.fig:nth-child(4){border-top:1px solid var(--rule)}
+  .w6,.w4{grid-column:span 12}
+  .v{grid-template-columns:1fr;gap:10px}
+}
+@media(max-width:560px){
+  .strap{flex-direction:column;align-items:flex-start}
+  .plist{grid-template-columns:repeat(2,1fr)}
+}
+@media(prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important}
+}
+
+/* ---------- print ---------- */
+@page{size:A4;margin:14mm 13mm}
+@media print{
+  html,body{
+    background:var(--paper);
+    padding-left:0;
+    font-size:10.5pt;
+    -webkit-print-color-adjust:exact;
+    print-color-adjust:exact;
+  }
+  .spine{display:none}
+  .wrap{padding-inline:0}
+  section{padding-block:16mm}
+  .masthead{padding-top:0;padding-bottom:6mm}
+  .name{font-size:30pt}
+  .hero{padding-bottom:14mm;gap:9mm}
+  h2{font-size:26pt}
+  .lede{font-size:14pt}
+  .fig .n{font-size:34pt}
+  .plist div{min-height:64px;font-size:12pt}
+
+  /* A4 is ~794 CSS px, which trips the mobile breakpoint. Restore desktop layout. */
+  .w6{grid-column:span 6}
+  .w4{grid-column:span 4}
+  .hero{grid-template-columns:1.15fr .85fr}
+  .figs{grid-template-columns:repeat(4,1fr)}
+  .fig:nth-child(2){border-right:1px solid var(--rule)}
+  .fig:nth-child(3),.fig:nth-child(4){border-top:0}
+  .v{grid-template-columns:minmax(130px,26%) 1fr;gap:8mm}
+  .name em i.sp{width:.4em;flex:0 0 auto}
+  .plist{grid-template-columns:repeat(4,1fr)}
+  .strap{flex-direction:row;align-items:flex-end}
+
+  .grid{gap:7mm}
+  .item .desc{font-size:11.5pt}
+  .item,.v,figure,.pending{break-inside:avoid;page-break-inside:avoid}
+  .item img,.hero img{max-width:100%;height:auto}
+
+  .work{break-before:page;page-break-before:always}
+  .item img{max-height:104mm;width:auto}
+  .hero img{max-height:150mm}
+  .cta{border-color:var(--ink)}
+  .colophon{color:var(--ash)}
+}
+</style>
+</head>
+<body>
+
+<div class="spine"><span>Media Kit <b>&middot;</b> 2026 <b>&middot;</b> Brand Partnerships</span></div>
+
+<header class="wrap masthead">
+  <div class="kicker">
+    <span>Makati, Philippines</span>
+    <span>Lifestyle &middot; Beauty &middot; Travel</span>
+    <span>16 brand partners</span>
+  </div>
+
+  <h1 class="name" aria-label="Mari Soriano">
+    <em aria-hidden="true"><i>M</i><i>A</i><i>R</i><i>I</i><i class="sp"></i><i>S</i><i>O</i><i>R</i><i>I</i><i>A</i><i>N</i><i>O</i></em>
+  </h1>
+
+  <div class="strap">
+    <p>Creator &amp; brand partner</p>
+    <p><b>99,000</b> combined following &middot; 16 brand partners</p>
+  </div>
+</header>
+
+<div class="wrap hero">
+  <figure>
+    <img src="assets/hero.jpg" alt="Portrait of Mari Soriano">
+    <figcaption class="caption">Portrait &middot; 2026</figcaption>
+  </figure>
+  <aside>
+    <p class="lede">I make content people see themselves in.</p>
+    <p class="note">Skits, Trentahin Diaries, entertainment, lifestyle and beauty. Sixteen brand partners across beauty, quick service, banking, e-commerce, fashion and wellness. I work with brands that want their product shown in use, in a real setting, by someone the audience already trusts. Every partnership is scripted, shot and edited in house.</p>
+
+    <div class="glance">
+      <div><span>Based in</span><span>Makati, Philippines</span></div>
+      <div><span>Languages</span><span>Filipino, English</span></div>
+      <div><span>Platforms</span><span>TikTok, Instagram, Facebook</span></div>
+      <div><span>Brand partners</span><span>Sixteen</span></div>
+      <div><span>Rates</span><span>On request</span></div>
+    </div>
+  </aside>
+</div>
+
+<section class="wrap reach">
+  <p class="eyebrow">Audience</p>
+  <h2>Where the<br>reach sits</h2>
+
+  <div class="figs">
+    <div class="fig"><span class="n">53k</span><span class="l">TikTok</span></div>
+    <div class="fig"><span class="n">34k</span><span class="l">Instagram</span></div>
+    <div class="fig"><span class="n">12k</span><span class="l">Facebook</span></div>
+    <div class="fig sum"><span class="n">99k</span><span class="l">Combined</span></div>
+  </div>
+
+  <div class="pending">
+    <h3>To be added</h3>
+    <ul>
+      <li>Average engagement rate per platform</li>
+      <li>30 day reach and impressions</li>
+      <li>Audience age, gender and top cities</li>
+      <li>Best performing recent post</li>
+    </ul>
+  </div>
+</section>
+
+<section class="wrap partners">
+  <p class="eyebrow">Partners</p>
+  <h2>Brands I have<br>worked with</h2>
+  <div class="plist">
+    <div>McDonald&rsquo;s</div>
+    <div>Birch Tree</div>
+    <div>Eleve Camarin</div>
+    <div>Garnier</div>
+    <div>Pond&rsquo;s</div>
+    <div>Shopee</div>
+    <div>Lazada</div>
+    <div>BPI</div>
+    <div>Skechers</div>
+    <div>Giordano</div>
+    <div>Maggi</div>
+    <div>SkinStation</div>
+    <div>TM</div>
+    <div>Cheers</div>
+    <div>I&rsquo;m Onsen Spa</div>
+    <div>FEB</div>
+  </div>
+  <p class="note" style="margin-top:22px">Repeat briefs from BPI and SkinStation.</p>
+</section>
+
+<section class="wrap work">
+  <p class="eyebrow">Selected work</p>
+  <h2>Campaigns</h2>
+
+  <div class="grid">
+    <article class="item w6">
+      <img src="assets/skechers.jpg" alt="Skechers campaign photograph of Mari Soriano">
+      <div class="meta">
+        <span class="brand">Skechers</span>
+        <p class="desc">Footwear feature, styled editorial set.</p>
+        <p class="stat">Add result</p>
+      </div>
+    </article>
+    <article class="item w6">
+      <img src="assets/skin1.jpg" alt="SkinStation campaign photograph of Mari Soriano">
+      <div class="meta">
+        <span class="brand">SkinStation</span>
+        <p class="desc">Skincare campaign portrait.</p>
+        <p class="stat">Add result</p>
+      </div>
+    </article>
+    <article class="item w6">
+      <img src="assets/giordano.jpg" alt="Giordano campaign photograph of Mari Soriano">
+      <div class="meta">
+        <span class="brand">Giordano</span>
+        <p class="desc">In store styling feature.</p>
+        <p class="stat">Add result</p>
+      </div>
+    </article>
+    <article class="item w6">
+      <img src="assets/mcdo.jpg" alt="McDonald's campaign photograph of Mari Soriano">
+      <div class="meta">
+        <span class="brand">McDonald's</span>
+        <p class="desc">App promo, shot on location.</p>
+        <p class="stat">Add result</p>
+      </div>
+    </article>
+    <article class="item w6">
+      <img src="assets/birch1.jpg" alt="Birch Tree AdultBoost campaign photograph of Mari Soriano">
+      <div class="meta">
+        <span class="brand">Birch Tree AdultBoost</span>
+        <p class="desc">Event coverage and outfit feature.</p>
+        <p class="stat">Add result</p>
+      </div>
+    </article>
+    <article class="item w6">
+      <img src="assets/birch2.jpg" alt="Birch Tree AdultBoost campaign photograph of Mari Soriano">
+      <div class="meta">
+        <span class="brand">Birch Tree AdultBoost</span>
+        <p class="desc">Portrait set from the same event.</p>
+        <p class="stat">Add result</p>
+      </div>
+    </article>
+    <article class="item w6">
+      <img src="assets/feb.jpg" alt="FEB campaign photograph of Mari Soriano">
+      <div class="meta">
+        <span class="brand">FEB</span>
+        <p class="desc">Bag feature, styled set.</p>
+        <p class="stat">Add result</p>
+      </div>
+    </article>
+    <article class="item w6">
+      <img src="assets/skin2.jpg" alt="SkinStation campaign photograph of Mari Soriano">
+      <div class="meta">
+        <span class="brand">SkinStation</span>
+        <p class="desc">Lifestyle set for a skincare launch.</p>
+        <p class="stat">Add result</p>
+      </div>
+    </article>
+    <article class="item w6">
+      <img src="assets/tm.jpg" alt="TM campaign photograph of Mari Soriano">
+      <div class="meta">
+        <span class="brand">TM</span>
+        <p class="desc">TM Tambayan campaign.</p>
+        <p class="stat">Add result</p>
+      </div>
+    </article>
+    <article class="item w6">
+      <img src="assets/skin3.jpg" alt="SkinStation campaign photograph of Mari Soriano">
+      <div class="meta">
+        <span class="brand">SkinStation</span>
+        <p class="desc">Clinic feature.</p>
+        <p class="stat">Add result</p>
+      </div>
+    </article>
+    <article class="item w6">
+      <img src="assets/ponds.jpg" alt="Pond's campaign photograph of Mari Soriano">
+      <div class="meta">
+        <span class="brand">Pond's</span>
+        <p class="desc">Group campaign shoot.</p>
+        <p class="stat">Add result</p>
+      </div>
+    </article>
+    <article class="item w6">
+      <img src="assets/skin4.jpg" alt="SkinStation campaign photograph of Mari Soriano">
+      <div class="meta">
+        <span class="brand">SkinStation</span>
+        <p class="desc">Beauty close up.</p>
+        <p class="stat">Add result</p>
+      </div>
+    </article>
+    <article class="item w6">
+      <img src="assets/eleve.jpg" alt="Eleve Camarin campaign photograph of Mari Soriano">
+      <div class="meta">
+        <span class="brand">Eleve Camarin</span>
+        <p class="desc">Lifestyle feature, shot on location.</p>
+        <p class="stat">Add result</p>
+      </div>
+    </article>
+  </div>
+
+</section>
+
+<section class="wrap verticals">
+  <p class="eyebrow">What I make</p>
+  <h2>Formats</h2>
+  <div class="vlist">
+    <div class="v">
+      <h3>Short form video</h3>
+      <p>Vertical video for TikTok and Reels, written and edited in house. Hook in the first two seconds, product in frame throughout.</p>
+    </div>
+    <div class="v">
+      <h3>Still campaigns</h3>
+      <p>Portrait and product photography for feed posts, with usage rights negotiable per campaign.</p>
+    </div>
+    <div class="v">
+      <h3>Events and launches</h3>
+      <p>Live coverage across stories and feed, plus a recap post after the event.</p>
+    </div>
+    <div class="v">
+      <h3>Long term ambassadorship</h3>
+      <p>Multi month partnerships with a fixed monthly deliverable set and first look on new products.</p>
+    </div>
+  </div>
+</section>
+
+<section class="wrap contact">
+  <p class="eyebrow">Enquiries</p>
+  <p class="lede">Tell me the product and the deadline. I will send a rate card the same week.</p>
+  <a class="cta" href="mailto:maricrissoriano.biz@gmail.com">Start a conversation</a>
+
+  <div class="handles">
+    <div><span class="l">Email</span><span class="h">maricrissoriano.biz@gmail.com</span></div>
+    <div><span class="l">Instagram</span><span class="h">@mari.srno</span></div>
+    <div><span class="l">Facebook</span><span class="h">officialmarisoriano</span></div>
+    <div><span class="l">TikTok</span><span class="h">@mari.srno</span></div>
+  </div>
+</section>
+
+<div class="wrap"><p class="colophon">Mari Soriano &middot; Media Kit &middot; Rates on request</p></div>
+
+</body>
+</html>
